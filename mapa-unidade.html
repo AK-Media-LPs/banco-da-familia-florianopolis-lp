@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mapa · Banco da Família Florianópolis</title>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<script src="vendor/maplibre-gl.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap">
+<style>
+html,body,#mapa{margin:0;height:100%;background:#FFFFFF}
+*{box-sizing:border-box}
+.bf-pino{display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.bf-rotulo{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;background:#FFFFFF;border-radius:999px;box-shadow:0 8px 22px rgba(42,43,43,.18),0 0 0 1px rgba(42,43,43,.06);font:700 14px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:#2A2B2B;white-space:nowrap}
+.bf-rotulo img{width:28px;height:28px;border-radius:50%;display:block}
+.bf-haste{width:2px;height:12px;background:#2A2B2B}
+.bf-ponto{width:20px;height:20px;border-radius:50%;background:#EC652A;border:4px solid #FFFFFF;box-shadow:0 0 0 6px rgba(236,101,42,.18),0 2px 6px rgba(0,0,0,.25)}
+.maplibregl-ctrl-attrib{font-size:11px}
+.bf-falha{margin:0;height:100%;display:grid;place-items:center;padding:24px;text-align:center;font:600 15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:#2A2B2B}
+</style>
+</head>
+<body>
+<div id="mapa" role="region" aria-label="Mapa com a localização da unidade Banco da Família: Rod. Francisco Magno Vieira, 528, Rio Tavares, Florianópolis"></div>
+<script>
+// Rod. Francisco Magno Vieira, 528 - Rio Tavares. Posição estimada por geocodificação: conferir no local.
+var PONTO = [-48.5151, -27.654247];
+var BRANCO = {
+  'background': ['background-color', '#FFFFFF'],
+  'landuse_residential': ['fill-color', '#F6F6F4'],
+  'park': ['fill-color', '#EFF2EC'],
+  'landcover_wood': ['fill-color', '#ECEFE9'],
+  'building': ['fill-color', '#F0F0EC'],
+  'water': ['fill-color', '#DCE4E8'],
+  'waterway': ['line-color', '#DCE4E8'],
+  'road_area_pier': ['fill-color', '#FFFFFF'],
+  'road_pier': ['line-color', '#FFFFFF']
+};
+function falha() {
+  document.getElementById('mapa').innerHTML = '<p class="bf-falha">Rod. Francisco Magno Vieira, 528<br>Rio Tavares, Florianópolis - SC</p>';
+}
+try {
+  var mapa = new maplibregl.Map({
+    container: 'mapa',
+    style: 'https://tiles.openfreemap.org/styles/positron',
+    center: PONTO,
+    zoom: 15.4,
+    cooperativeGestures: true,
+    dragRotate: false,
+    pitchWithRotate: false,
+    touchPitch: false,
+    locale: {
+      'CooperativeGesturesHandler.WindowsHelpText': 'Use Ctrl + rolagem para aproximar o mapa',
+      'CooperativeGesturesHandler.MacHelpText': 'Use ⌘ + rolagem para aproximar o mapa',
+      'CooperativeGesturesHandler.MobileHelpText': 'Use dois dedos para mover o mapa',
+      'NavigationControl.ZoomIn': 'Aproximar',
+      'NavigationControl.ZoomOut': 'Afastar'
+    }
+  });
+  mapa.touchZoomRotate.disableRotation();
+  mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
+  var pintarDeBranco = function () {
+    Object.keys(BRANCO).forEach(function (id) {
+      if (mapa.getLayer(id)) mapa.setPaintProperty(id, BRANCO[id][0], BRANCO[id][1]);
+    });
+  };
+  mapa.on('style.load', pintarDeBranco);
+  mapa.on('load', pintarDeBranco);
+  var el = document.createElement('div');
+  el.className = 'bf-pino';
+  el.innerHTML = '<span class="bf-rotulo"><img src="assets/marca/simbolo-bf-favicon.png" alt="">Banco da Família</span><span class="bf-haste"></span><span class="bf-ponto"></span>';
+  new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, 10] }).setLngLat(PONTO).addTo(mapa);
+} catch (e) {
+  falha();
+}
+</script>
+</body>
+</html>
