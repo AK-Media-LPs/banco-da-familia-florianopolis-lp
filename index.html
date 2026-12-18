@@ -26,6 +26,23 @@
 <meta name="theme-color" content="#EC652A">
 <meta name="facebook-domain-verification" content="3uqpwufbt6a29dpfwii6qltbf1sfnt" />
 <style>x-dc{display:none!important}</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1027943240352938');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1027943240352938&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <script src="vendor/react.production.min.js" defer></script>
 <script src="vendor/react-dom.production.min.js" defer></script>
 <script src="vendor/gsap.min.js" defer></script>
@@ -584,7 +601,7 @@ button{font:inherit;color:inherit}
   <div onClick="{{ fecharPolitica }}" style="position:fixed; inset:0; z-index:90; background:rgba(22,24,26,0.55); display:grid; place-items:center; padding:20px;">
     <div role="dialog" aria-modal="true" aria-labelledby="politica-titulo" onClick="{{ pararClique }}" style="width:100%; max-width:560px; background:#FFFFFF; border-radius:28px; padding:clamp(24px,4vw,36px); box-shadow:0 30px 60px rgba(0,0,0,0.25);">
       <h2 id="politica-titulo" style="margin:0; font-size:26px; line-height:1.15; font-weight:800; letter-spacing:-0.02em;">Política de privacidade</h2>
-      <p style="margin:16px 0 0; font-size:16px; line-height:1.6; color:#575859;">[Texto da política de privacidade da LIS ARTHA SERVICE LTDA, conforme a LGPD, ou link para a política da matriz — A CONFIRMAR]</p>
+      <div style="max-height:55vh; overflow-y:auto; margin-top:4px;"><p style="margin:12px 0 0; font-size:15px; line-height:1.6; color:#575859;">Esta página é mantida pela LIS ARTHA SERVICE LTDA (CNPJ 67.688.587/0001-44), unidade Florianópolis do Banco da Família, e segue a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p><p style="margin:12px 0 0; font-size:15px; line-height:1.6; color:#575859;"><strong>O que coletamos.</strong> Ao navegar, usamos cookies e o Pixel da Meta para medir o desempenho da página e dos anúncios: páginas vistas, cliques nos botões de contato, tipo de dispositivo e navegador. Não pedimos nome, CPF ou dados financeiros nesta página.</p><p style="margin:12px 0 0; font-size:15px; line-height:1.6; color:#575859;"><strong>WhatsApp.</strong> Ao clicar em um botão de contato, você é levado ao WhatsApp da unidade. O que você enviar por lá é usado só para responder ao seu pedido e fazer a simulação de crédito.</p><p style="margin:12px 0 0; font-size:15px; line-height:1.6; color:#575859;"><strong>Para que usamos.</strong> Para entender quais conteúdos ajudam mais as pessoas e para mostrar nossos anúncios a quem tem interesse em crédito para empreender. Não vendemos seus dados.</p><p style="margin:12px 0 0; font-size:15px; line-height:1.6; color:#575859;"><strong>Seus direitos.</strong> Você pode pedir acesso, correção ou exclusão dos seus dados pelo WhatsApp da unidade, e pode bloquear ou apagar cookies nas configurações do seu navegador.</p></div>
       <button type="button" onClick="{{ fecharPolitica }}" style="margin-top:24px; min-height:48px; padding:0 24px; border:0; border-radius:999px; background:#2A2B2B; color:#FFFFFF; font-size:16px; font-weight:700; cursor:pointer;">Fechar</button>
     </div>
   </div>
@@ -592,7 +609,7 @@ button{font:inherit;color:inherit}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;visualDoTopo&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Card com chips&quot;,&quot;Leque de 3 cards&quot;],&quot;default&quot;:&quot;Card com chips&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Topo&quot;},&quot;unidadeOperaBfAgro&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;A confirmar&quot;},&quot;numeroWhatsApp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;554884339830&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;avisoDeCookies&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Tracking&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;visualDoTopo&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Card com chips&quot;,&quot;Leque de 3 cards&quot;],&quot;default&quot;:&quot;Card com chips&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Topo&quot;},&quot;unidadeOperaBfAgro&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;A confirmar&quot;},&quot;numeroWhatsApp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;554884339830&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;avisoDeCookies&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Tracking&quot;}}">
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, tab: 0, faq: 0, menu: false, atStart: true, atEnd: false, politica: false, cookiesOk: false };
   rootRef = React.createRef();
@@ -720,7 +737,10 @@ class Component extends DCLogic {
   track(id, after) {
     return () => {
       try {
-        if (window.fbq) window.fbq('track', 'Contact', { content_name: id });
+        if (window.fbq) {
+          window.fbq('track', 'Lead', { content_name: id, content_category: 'whatsapp' });
+          window.fbq('track', 'Contact', { content_name: id });
+        }
         if (window.gtag) window.gtag('event', 'contact', { event_label: id });
       } catch (e) {}
       if (after) after();
